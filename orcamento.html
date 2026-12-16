@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Solicite um orçamento de instalação, manutenção ou projeto de climatização com a AERON.">
+    <meta name="theme-color" content="#101D2B">
+    <title>Solicitar orçamento | AERON Climatização</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="scipt.js" defer></script>
+</head>
+
+<body class="quote-page">
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="AERON Climatização - Página inicial">
+                <span class="logo-name">AERON</span>
+                <span class="logo-subtitle">CLIMATIZAÇÃO</span>
+            </a>
+            <a href="index.html#servicos" class="button button-primary">
+                Ver serviços
+            </a>
+        </div>
+    </header>
+
+    <main class="quote-main">
+        <div class="container">
+            <a href="index.html" class="text-link quote-back-link">
+                <span aria-hidden="true">←</span>
+                Voltar ao site
+            </a>
+
+            <div class="quote-layout">
+                <section class="quote-intro" aria-labelledby="quote-title">
+                    <span class="eyebrow">FALE COM A AERON</span>
+                    <h1 id="quote-title">
+                        Vamos encontrar
+                        <span>o clima ideal.</span>
+                    </h1>
+                    <p>
+                        Conte um pouco sobre seu ambiente e o serviço de que
+                        precisa. Sua solicitação será preparada para envio pelo
+                        WhatsApp ou pelo seu aplicativo de e-mail.
+                    </p>
+
+                    <div class="quote-contact">
+                        <h2>Prefere falar diretamente?</h2>
+                        <a id="quote-whatsapp-link"
+                            href="https://wa.me/5561992404314"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            WhatsApp: +55 (61) 99240-4314
+                        </a>
+                        <a id="quote-email-link" href="mailto:luitgardspedro@gmail.com">
+                            luitgardspedro@gmail.com
+                        </a>
+                    </div>
+                </section>
+
+                <form
+                    class="quote-card"
+                    id="quote-form"
+                    data-whatsapp-number="5561992404314"
+                    data-contact-email="luitgardspedro@gmail.com">
+                    <h2>Solicitar orçamento</h2>
+
+                    <div class="quote-field">
+                        <label for="quote-name">Nome *</label>
+                        <input
+                            id="quote-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="quote-field">
+                        <label for="quote-phone">Telefone</label>
+                        <input
+                            id="quote-phone"
+                            name="phone"
+                            type="tel"
+                            autocomplete="tel">
+                    </div>
+
+                    <div class="quote-field">
+                        <label for="quote-email">E-mail</label>
+                        <input
+                            id="quote-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email">
+                    </div>
+
+                    <div class="quote-field">
+                        <label for="quote-service">Serviço *</label>
+                        <select id="quote-service" name="service" required>
+                            <option value="">Selecione um serviço</option>
+                            <option value="instalacao">Instalação</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="higienizacao">Higienização</option>
+                            <option value="projetos">Projetos de climatização</option>
+                            <option value="residencial">Climatização residencial</option>
+                            <option value="comercial">Climatização comercial</option>
+                        </select>
+                    </div>
+
+                    <div class="quote-field">
+                        <label for="quote-details">Como podemos ajudar? *</label>
+                        <textarea
+                            id="quote-details"
+                            name="details"
+                            rows="4"
+                            required></textarea>
+                    </div>
+
+                    <fieldset class="quote-channel">
+                        <legend>Como deseja enviar? *</legend>
+                        <label>
+                            <input type="radio" name="channel" value="whatsapp" checked>
+                            WhatsApp
+                        </label>
+                        <label>
+                            <input type="radio" name="channel" value="email">
+                            E-mail
+                        </label>
+                    </fieldset>
+
+                    <button class="button button-primary quote-submit" type="submit">
+                        Continuar com a solicitação
+                    </button>
+                    <p class="quote-privacy">
+                        O site não armazena seus dados. Ao continuar, sua mensagem
+                        será preparada no canal escolhido.
+                    </p>
+                    <p class="quote-feedback" id="quote-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

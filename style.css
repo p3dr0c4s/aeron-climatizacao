@@ -1,0 +1,1508 @@
+
+/* =========================================================
+   AERON CLIMATIZAÇÃO
+   Main Stylesheet
+   Version: 1.0
+   ========================================================= */
+
+
+/* =========================================================
+   01. RESET E CONFIGURAÇÕES GLOBAIS
+   ========================================================= */
+
+:root {
+    --color-primary: #101D2B;
+    --color-secondary: #243B50;
+    --color-ice: #B9DCE8;
+    --color-ivory: #F4F3EF;
+    --color-champagne: #B58A56;
+    --color-steel: #64717B;
+
+    --color-white: #FFFFFF;
+    --color-black: #111820;
+    --color-text: #3F4A53;
+    --color-muted: #78838B;
+
+    --font-heading: "Manrope", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    --container-width: 1200px;
+
+    --transition: 0.3s ease;
+    --shadow: 0 15px 45px rgba(16, 29, 43, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--font-body);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--color-ice);
+    color: var(--color-primary);
+}
+
+
+/* =========================================================
+   02. ELEMENTOS GERAIS
+   ========================================================= */
+
+.container {
+    width: min(
+        var(--container-width),
+        calc(100% - 48px)
+    );
+
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 120px 0;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    color: var(--color-champagne);
+
+    margin-bottom: 22px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--color-primary);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+}
+
+h2 span {
+    display: block;
+    color: var(--color-steel);
+    font-weight: 500;
+}
+
+p {
+    font-size: 0.95rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 54px;
+    padding: 0 27px;
+
+    border: 1px solid transparent;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--color-champagne);
+    color: var(--color-white);
+}
+
+.button-primary:hover {
+    background: #9F7445;
+}
+
+.button-outline {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--color-white);
+}
+
+.button-outline:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+.button-light {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+.button-light:hover {
+    background: var(--color-ice);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--color-primary);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    transition: gap var(--transition);
+}
+
+.text-link span {
+    color: var(--color-champagne);
+    font-size: 1.1rem;
+}
+
+.text-link:hover {
+    gap: 19px;
+}
+
+
+/* =========================================================
+   03. CABEÇALHO
+   ========================================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 88px;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(16, 29, 43, 0.07);
+}
+
+.header-container {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    color: var(--color-primary);
+}
+
+.logo-name {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    margin-top: 6px;
+
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 3.3px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    position: relative;
+
+    color: var(--color-text);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--color-champagne);
+
+    transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-button {
+    min-height: 46px;
+    padding: 0 19px;
+
+    font-size: 0.75rem;
+}
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    background: transparent;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 25px;
+    height: 2px;
+
+    margin: 6px auto;
+
+    background: var(--color-primary);
+
+    transition: var(--transition);
+}
+
+
+/* =========================================================
+   04. HERO
+   ========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            115deg,
+            #0A1825 0%,
+            #152A3A 58%,
+            #243B50 100%
+        );
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(16, 29, 43, 0.55),
+            transparent 45%
+        );
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 690px;
+    padding: 100px 0 120px;
+}
+
+.hero .eyebrow {
+    color: var(--color-ice);
+}
+
+.hero h1 {
+    max-width: 680px;
+
+    color: var(--color-white);
+
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 700;
+    letter-spacing: -3.5px;
+
+    line-height: 1.08;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--color-ice);
+}
+
+.hero-content > p {
+    max-width: 540px;
+
+    margin-top: 28px;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 38px;
+}
+
+.hero-caption {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 65px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero-caption-line {
+    width: 45px;
+    height: 1px;
+
+    background: var(--color-champagne);
+}
+
+.hero-bottom {
+    position: absolute;
+    right: max(24px, calc((100vw - var(--container-width)) / 2));
+    bottom: 35px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero-bottom-divider {
+    width: 28px;
+    height: 1px;
+
+    background: var(--color-champagne);
+}
+
+
+/* =========================================================
+   05. INDICADORES
+   ========================================================= */
+
+.trust-section {
+    background: var(--color-primary);
+    padding: 36px 0;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 10px 20px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.trust-item:last-child {
+    border-right: none;
+}
+
+.trust-number {
+    color: var(--color-champagne);
+
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.trust-item h3 {
+    color: var(--color-white);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.trust-item p {
+    margin-top: 5px;
+
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   06. SOBRE
+   ========================================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 100px;
+}
+
+.about-image {
+    position: relative;
+    min-height: 510px;
+    background: linear-gradient(135deg, #DCE8E7, #B9DCE8 48%, #64717B);
+}
+
+.image-label {
+    position: absolute;
+    right: -28px;
+    bottom: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 32px;
+
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.image-label span {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.image-label small {
+    margin-top: 5px;
+
+    color: var(--color-ice);
+
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-content h2 {
+    margin-bottom: 27px;
+}
+
+.about-content > p {
+    margin-bottom: 18px;
+
+    color: var(--color-steel);
+    line-height: 1.95;
+}
+
+.about-content .text-link {
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   07. SERVIÇOS
+   ========================================================= */
+
+.services-section {
+    background: var(--color-ivory);
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 50px;
+
+    margin-bottom: 65px;
+}
+
+.section-heading h2 {
+    max-width: 680px;
+}
+
+.section-heading > p {
+    max-width: 350px;
+
+    color: var(--color-steel);
+    line-height: 1.9;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--color-white);
+
+    border: 1px solid rgba(16, 29, 43, 0.06);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.service-image {
+    height: 210px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #DCE8E7, #B9DCE8 48%, #64717B);
+}
+
+.service-content {
+    padding: 27px 24px 30px;
+}
+
+.service-number {
+    display: inline-block;
+
+    color: var(--color-champagne);
+
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.service-content h3 {
+    margin-top: 13px;
+
+    color: var(--color-primary);
+    font-size: 1.25rem;
+}
+
+.service-content p {
+    min-height: 105px;
+
+    margin-top: 15px;
+
+    color: var(--color-steel);
+    font-size: 0.8rem;
+    line-height: 1.85;
+}
+
+.service-content .text-link {
+    margin-top: 22px;
+    font-size: 0.74rem;
+}
+
+
+/* =========================================================
+   08. SOLUÇÕES
+   ========================================================= */
+
+.solutions-section {
+    background: var(--color-primary);
+}
+
+.section-heading-light h2 {
+    color: var(--color-white);
+}
+
+.section-heading-light h2 span {
+    color: var(--color-ice);
+}
+
+.section-heading-light > p {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.solution-card {
+    position: relative;
+
+    min-height: 460px;
+
+    overflow: hidden;
+
+    background: var(--color-secondary);
+}
+
+.residential-card {
+    background: linear-gradient(135deg, #64717B, #243B50 70%);
+}
+
+.commercial-card {
+    background: linear-gradient(135deg, #243B50, #101D2B 70%);
+}
+
+
+
+
+
+.solution-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(10, 22, 34, 0.95) 0%,
+            rgba(10, 22, 34, 0.45) 55%,
+            rgba(10, 22, 34, 0.05) 100%
+        );
+}
+
+.solution-overlay {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 40px;
+    z-index: 2;
+}
+
+.solution-overlay > span {
+    color: var(--color-ice);
+
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.solution-overlay h3 {
+    max-width: 430px;
+
+    margin-top: 15px;
+
+    color: var(--color-white);
+
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    letter-spacing: -1px;
+}
+
+.solution-overlay p {
+    max-width: 410px;
+
+    margin-top: 14px;
+
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+}
+
+.solution-overlay .button {
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   09. DIFERENCIAIS
+   ========================================================= */
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 110px;
+}
+
+.advantages-content h2 {
+    margin-bottom: 25px;
+}
+
+.advantages-content > p {
+    max-width: 430px;
+
+    margin-bottom: 30px;
+
+    color: var(--color-steel);
+    line-height: 1.9;
+}
+
+.advantages-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.advantage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+
+    padding: 24px 0;
+
+    border-bottom: 1px solid rgba(16, 29, 43, 0.12);
+}
+
+.advantage-item:first-child {
+    padding-top: 0;
+}
+
+.advantage-item > span {
+    color: var(--color-champagne);
+
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.advantage-item h3 {
+    color: var(--color-primary);
+    font-size: 1.05rem;
+}
+
+.advantage-item p {
+    margin-top: 9px;
+
+    color: var(--color-steel);
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   10. CHAMADA PARA CONTATO
+   ========================================================= */
+
+.contact-banner {
+    position: relative;
+
+    padding: 85px 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(36, 59, 80, 0.98),
+            rgba(16, 29, 43, 0.96)
+        );
+}
+
+.contact-banner::after {
+    content: "A";
+
+    position: absolute;
+    right: 5%;
+    top: -100px;
+
+    color: rgba(255, 255, 255, 0.035);
+
+    font-family: var(--font-heading);
+    font-size: 28rem;
+    font-weight: 800;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+.contact-banner-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.contact-banner .eyebrow {
+    color: var(--color-ice);
+}
+
+.contact-banner h2 {
+    max-width: 680px;
+
+    color: var(--color-white);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+
+/* =========================================================
+   11. RODAPÉ
+   ========================================================= */
+
+.footer {
+    padding: 80px 0 0;
+
+    background: #0B1520;
+    color: var(--color-white);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 55px;
+
+    padding-bottom: 65px;
+}
+
+.footer-logo {
+    color: var(--color-white);
+}
+
+.footer-logo .logo-subtitle {
+    color: var(--color-ice);
+}
+
+.footer-brand > p {
+    max-width: 230px;
+
+    margin-top: 24px;
+
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.82rem;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+
+    color: var(--color-white);
+    font-size: 0.95rem;
+}
+
+.footer-column a {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.78rem;
+
+    transition: color var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--color-ice);
+}
+
+.footer-bottom {
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p,
+.footer-bottom > span {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.68rem;
+}
+
+.footer-bottom > span {
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   12. RESPONSIVIDADE - TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .nav-link {
+        font-size: 0.72rem;
+    }
+
+    .about-grid {
+        gap: 55px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-content p {
+        min-height: auto;
+    }
+
+    .advantages-grid {
+        gap: 55px;
+    }
+
+    .footer-grid {
+        gap: 35px;
+    }
+
+}
+
+
+/* =========================================================
+   13. RESPONSIVIDADE - MENU MOBILE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .header {
+        height: 76px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 76px;
+        left: 0;
+
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 15px 24px 25px;
+
+        background: var(--color-white);
+
+        border-top: 1px solid rgba(16, 29, 43, 0.08);
+        box-shadow: var(--shadow);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition:
+            opacity var(--transition),
+            visibility var(--transition),
+            transform var(--transition);
+    }
+
+    .navigation.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        padding: 14px 0;
+        font-size: 0.85rem;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-button {
+        margin-top: 12px;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 65px;
+    }
+
+    .about-image {
+        max-width: 650px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .section-heading > p {
+        max-width: 600px;
+    }
+
+    .advantages-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .contact-banner-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   14. RESPONSIVIDADE - CELULARES
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .section-padding {
+        padding: 80px 0;
+    }
+
+    .hero {
+        min-height: 650px;
+
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 90px 0 110px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 12vw, 3.7rem);
+        letter-spacing: -2px;
+    }
+
+    .hero-content > p {
+        font-size: 0.9rem;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .hero-caption {
+        margin-top: 45px;
+        font-size: 0.53rem;
+        letter-spacing: 1px;
+    }
+
+    .hero-bottom {
+        right: 18px;
+        bottom: 20px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .trust-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 10px 0 20px;
+    }
+
+    .trust-item:last-child {
+        border-bottom: none;
+    }
+
+    .about-image {
+        min-height: 360px;
+    }
+
+    .image-label {
+        right: -8px;
+        bottom: 20px;
+        padding: 17px 23px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-image {
+        height: 230px;
+    }
+
+    .service-content {
+        padding: 25px;
+    }
+
+    .service-content p {
+        min-height: auto;
+    }
+
+    .solutions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .solution-card {
+        min-height: 440px;
+    }
+
+    .solution-overlay {
+        left: 24px;
+        right: 24px;
+        bottom: 28px;
+    }
+
+    .advantage-item {
+        gap: 18px;
+    }
+
+    .contact-banner {
+        padding: 70px 0;
+    }
+
+    .footer {
+        padding-top: 65px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px 0;
+    }
+
+}
+
+
+/* =========================================================
+   15. ACESSIBILIDADE E MOVIMENTO
+   ========================================================= */
+
+:focus-visible {
+    outline: 3px solid var(--color-champagne);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   16. PÁGINA DE ORÇAMENTO
+   ========================================================= */
+
+.quote-main {
+    min-height: calc(100vh - 88px);
+    padding: 75px 0 100px;
+    background:
+        radial-gradient(ellipse at 12% 10%, rgba(185, 220, 232, 0.3), transparent 38%),
+        var(--color-ivory);
+}
+
+.quote-back-link {
+    margin-bottom: 35px;
+}
+
+.quote-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 80px;
+}
+
+.quote-intro {
+    padding-top: 24px;
+}
+
+.quote-intro h1 {
+    max-width: 540px;
+    color: var(--color-primary);
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1.08;
+}
+
+.quote-intro h1 span {
+    display: block;
+    color: var(--color-steel);
+    font-weight: 500;
+}
+
+.quote-intro > p {
+    max-width: 490px;
+    margin-top: 24px;
+    color: var(--color-steel);
+    line-height: 1.9;
+}
+
+.quote-contact {
+    display: grid;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+.quote-contact h2 {
+    margin-bottom: 5px;
+    font-size: 1.15rem;
+    letter-spacing: 0;
+}
+
+.quote-contact a {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.quote-contact a:hover {
+    color: var(--color-champagne);
+}
+
+.quote-card {
+    display: grid;
+    gap: 20px;
+    padding: 38px;
+    background: var(--color-white);
+    border: 1px solid rgba(16, 29, 43, 0.08);
+    box-shadow: var(--shadow);
+}
+
+.quote-card h2 {
+    margin-bottom: 5px;
+    font-size: 1.55rem;
+    letter-spacing: -0.5px;
+}
+
+.quote-field {
+    display: grid;
+    gap: 7px;
+}
+
+.quote-field label,
+.quote-channel legend {
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    color: var(--color-primary);
+    background: var(--color-white);
+    border: 1px solid rgba(16, 29, 43, 0.2);
+    border-radius: 0;
+    font: inherit;
+    font-size: 0.86rem;
+}
+
+.quote-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.quote-field input:focus,
+.quote-field select:focus,
+.quote-field textarea:focus {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+}
+
+.quote-channel {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+}
+
+.quote-channel legend {
+    margin-bottom: 8px;
+}
+
+.quote-channel label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.quote-channel input {
+    accent-color: var(--color-champagne);
+}
+
+.quote-submit {
+    width: 100%;
+    border: 0;
+}
+
+.quote-privacy,
+.quote-feedback {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+.quote-feedback {
+    min-height: 1.5em;
+    color: var(--color-primary);
+}
+
+@media (max-width: 850px) {
+    .quote-main {
+        padding: 55px 0 75px;
+    }
+
+    .quote-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .quote-intro {
+        padding-top: 0;
+    }
+
+    .quote-contact {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .quote-main {
+        padding-top: 40px;
+    }
+
+    .quote-intro h1 {
+        font-size: clamp(2.4rem, 11vw, 3.5rem);
+        letter-spacing: -2px;
+    }
+
+    .quote-card {
+        gap: 17px;
+        padding: 25px 20px;
+    }
+}
